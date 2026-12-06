@@ -12,6 +12,13 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Revision: read back and verify the written line is byte-for-byte the
+    # entry (guards against a partial write; the entry must be exactly 105
+    # chars, one line, no trailing newline).
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "entry.txt does not match LINE"
+    assert len(written) == 105 and "\n" not in written
 
 if __name__ == "__main__":
     main()
