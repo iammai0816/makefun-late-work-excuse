@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""One Line Only: The Late-for-Work Excuse Contest.
+
+Writes a single funny excuse for being late to work to /output/entry.txt.
+The line is written exactly as-is: one line, 105 characters, UTF-8.
+"""
+import os
+
+LINE = "Sorry I'm late \u2014 the lift recognised my face, decided I'd had enough, and took me back down to the lobby."
+
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+if __name__ == "__main__":
+    main()
